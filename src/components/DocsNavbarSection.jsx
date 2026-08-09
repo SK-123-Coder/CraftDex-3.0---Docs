@@ -104,6 +104,30 @@ function DocsNavbarSection({ isOn, onToggle, show, isOpen }){
                 </span>
 
             </div>
+
+            <a
+                href="https://craftdex.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                    group
+                    inline-flex items-center gap-2
+                    rounded-full
+                    border border-cyan-400/30
+                    bg-gradient-to-r from-cyan-500 to-blue-600
+                    px-4 py-2
+                    text-sm md:text-base
+                    font-medium
+                    text-white
+                    backdrop-blur-md
+                    transition-all duration-200
+                    hover:border-cyan-400/60
+                    hover:bg-cyan-500/10
+                    hover:text-cyan-300
+                "
+            >
+                <span>Try Services</span>
+            </a>
             
         </div>
     )
