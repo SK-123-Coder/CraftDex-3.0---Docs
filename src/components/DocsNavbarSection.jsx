@@ -21,10 +21,9 @@ function DocsNavbarSection({ isOn, onToggle, show, isOpen }){
                 </button>
 
                 {/* Logo */}
-                <span
-                className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text font-bold text-transparent text-lg md:text-xl flex justify-center items-center"
-                >
-                    CraftDex Docs
+                <span className="flex items-center text-lg md:text-xl font-bold tracking-tight text-white">
+                    Craft<span className="text-blue-400">Dex</span>
+                    <span className="ml-1 text-white/70">Docs</span>
                 </span>
 
             </div>
