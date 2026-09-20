@@ -150,7 +150,7 @@ function TopicsSection({ onSelectFile, activeFile, isOn, setActiveSection }){
         >
 
             <div className="flex items-center justify-between mb-8">
-                <h2 className="text-xl font-bold">Start</h2>
+                <h2 className="text-xl font-bold">Explore</h2>
             </div>
 
             <ul className="space-y-1">
