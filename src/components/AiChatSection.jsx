@@ -466,9 +466,9 @@ function AiChatSection({ isOpen, onKeyboardChange, onClose, show }) {
       <div
         ref={chatContainerRef}
         onScroll={handleScroll}
-        className="h-full flex flex-col items-center pt-23 px-3 pb-20"
+        className="h-full flex flex-col items-center pt-16 md:pt-18 px-3 pb-24"
       >
-        <div className="w-full h-full max-w-4xl space-y-4 scrollbar-thin overflow-auto">
+        <div className="w-full h-full max-w-4xl space-y-4 overflow-auto scrollbar-none">
           {/* Empty State / Welcome Title */}
           {messages.length === 0 && (
             <div className="flex h-full flex-col items-center justify-center p-4 text-center">
