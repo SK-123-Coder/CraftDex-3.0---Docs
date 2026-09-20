@@ -36,7 +36,7 @@ export default function TypewriterMarkdown({
     }, [text]);
 
     return (
-        <div className="markdown-content text-sm leading-7 p-1">
+        <div className="markdown-content text-base leading-7 p-1">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {displayed}
             </ReactMarkdown>

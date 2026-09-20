@@ -10,57 +10,77 @@ import AiChatSection from '../components/AiChatSection'
 // Icons
 import { IoSparklesSharp } from "react-icons/io5";
 
+// Lib
+import { supabase } from "../lib/supabaseClient";
+
 function Framepage(){
 
     // ===================================================================================================================
     
     // Render .md file on middle section with toggle & search feature
     const [selectedFile, setSelectedFile] = useState(
-    "craftdex/IntroductionOfCraftdex.md"   // Default .md file
+        "CraftDex/introduction_of_craftdex.md"
     );
+
     const [markdown, setMarkdown] = useState("");
     const [loading, setLoading] = useState(false);
 
     const cache = useRef({});
 
     useEffect(() => {
-    if (!selectedFile) return;
+        if (!selectedFile) return;
 
-    // Helper delay function
-    // const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        async function loadMarkdown() {
 
-    async function loadMarkdown() {
-        // If already cached, load instantly
-        if (cache.current[selectedFile]) {
-            setMarkdown(cache.current[selectedFile]);
-            return;
-        }
-
-        setLoading(true);
-
-        try {
-            // 5-second delay before fetching
-            // await delay(5000);
-
-            const res = await fetch(`/docs/${selectedFile}`);
-
-            if (!res.ok) {
-            throw new Error("Failed to load markdown");
+            // Already cached
+            if (cache.current[selectedFile]) {
+                setMarkdown(cache.current[selectedFile]);
+                return;
             }
 
-            const text = await res.text();
+            setLoading(true);
 
-            cache.current[selectedFile] = text;
-            setMarkdown(text);
-        } catch (err) {
-            console.error(err);
-            setMarkdown("# Failed to load document");
-        } finally {
-            setLoading(false);
+            try {
+
+                // Get public URL from Supabase Storage
+                const { data } = supabase
+                    .storage
+                    .from("docs_files")
+                    .getPublicUrl(selectedFile);
+
+                if (!data?.publicUrl) {
+                    throw new Error("Could not get public URL");
+                }
+
+                // Fetch Markdown
+                const res = await fetch(data.publicUrl);
+
+                if (!res.ok) {
+                    throw new Error("Failed to load markdown");
+                }
+
+                const text = await res.text();
+
+                // Cache
+                cache.current[selectedFile] = text;
+
+                // Render
+                setMarkdown(text);
+
+            } catch (err) {
+
+                console.error("Markdown loading error:", err);
+
+                setMarkdown("# Failed to load document");
+
+            } finally {
+
+                setLoading(false);
+            }
         }
-    }
 
-    loadMarkdown();
+        loadMarkdown();
+
     }, [selectedFile]);
 
     // ===================================================================================================================
@@ -70,8 +90,7 @@ function Framepage(){
 
     // ===================================================================================================================
 
-    const [activeSection, setActiveSection] = useState(null);
-    const [activeFile, setActiveFile] = useState(null);
+    const [activeSection, setActiveSection] = useState(null);       
 
     useEffect(() => {
         if (activeSection) {
@@ -186,12 +205,9 @@ function Framepage(){
                     `}
                     />
 
-                    {loading ? (
-                        
-                        <div className="h-screen flex justify-center items-center">
-                            <p className="text-gray-400 font-medium text-base sm:text-xl animate-pulse mb-38 md:mb-28">
-                                Loading content...
-                            </p>
+                    {loading ? (                    
+                        <div className="h-full flex justify-center items-center">
+                            <div className="w-8 h-8 border-4 border-gray-300 border-t-gray-700 rounded-full animate-spin"></div>
                         </div>
                     ) : (
                         <div className="prose prose-invert max-w-none text-base sm:text-base leading-relaxed">
@@ -211,11 +227,11 @@ function Framepage(){
                     />
                 </div>
 
-                    {/* Ai chat section */}
-                    <AiChatSection 
-                        isOpen={isOpen}
-                        onClose={() => setIsOpen(false)}
-                    />
+                {/* Ai chat section */}
+                <AiChatSection 
+                    isOpen={isOpen}
+                    onClose={() => setIsOpen(false)}
+                />
             </div>
 
         </div>

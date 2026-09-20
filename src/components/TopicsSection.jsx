@@ -10,19 +10,15 @@ const docsTree = [
             {
                 id:1,
                 title:'Introduction',
-                file:'craftdex/IntroductionOfCraftdex.md'
+                file:'CraftDex/introduction_of_craftdex.md'
             },{
                 id:2,
                 title:'Technology',
-                file:'craftdex/TechnologyOfCraftdex.md'
+                file:'CraftDex/technology_of_craftdex.md'
             },{
                 id:3,
                 title:'Tools & Service',
-                file:'craftdex/Tools&ServicesOfCraftdex.md'
-            },{
-                id:4,
-                title:'Usecase',
-                file:'craftdex/UsecaseOfCraftdex.md'
+                file:'CraftDex/tools&services_of_craftdex.md'
             }
         ]
     },{
@@ -32,15 +28,15 @@ const docsTree = [
             {
                 id:1,
                 title:'Introduction',
-                file:'imagetopdf/IntroductionOfITPC.md'
+                file:'Services/ImageToPdf/introduction_of_ITP_converter.md'
             },{
                 id:2,
                 title:'Technology',
-                file:'imagetopdf/TechnologyOfITPC.md'
+                file:'Services/ImageToPdf/technology_of_ITP_converter.md'
             },{
                 id:3,
                 title:'Usecase',
-                file:'imagetopdf/UsecaseOfITPC.md'
+                file:'Services/ImageToPdf/usecase_of_ITP_converter.md'
             }
         ]
     },{
@@ -50,21 +46,21 @@ const docsTree = [
             {
                 id:1,
                 title:'Introduction',
-                file:'dexone/IntroductionOfDexone.md'
+                file:'Services/DexOne/introduction_of_dexone.md'
             },{
                 id:2,
                 title:'Technology',
-                file:'dexone/TechnologyOfDexone.md'
+                file:'Services/DexOne/technology_of_dexone.md'
             },{
                 id:3,
                 title:'Usecase',
-                file:'dexone/UsecaseOfDexone.md'
+                file:'Services/DexOne/usecase_of_dexone.md'
             }
         ]
     },{
         id:4,
         title:'FAQ',
-        file:'faq/faq.md'
+        file:'FAQs/faq.md'
     }
 ]
 
