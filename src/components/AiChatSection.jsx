@@ -471,12 +471,22 @@ function AiChatSection({ isOpen, onKeyboardChange, onClose, show }) {
         <div className="w-full h-full max-w-4xl space-y-4 overflow-auto scrollbar-none">
           {/* Empty State / Welcome Title */}
           {messages.length === 0 && (
-            <div className="flex h-full flex-col items-center justify-center p-4 text-center">
-              <div className="text-xl font-semibold text-gray-400 sm:text-2xl md:text-3xl lg:text-4xl">
-                Ask Your Question to{" "}
-                <span className="bg-gradient-to-r from-cyan-400 to-blue-600 bg-clip-text font-bold text-transparent">
-                  CraftDex AI
-                </span>
+            <div className="flex min-h-[calc(100vh-180px)] items-center justify-center px-4 text-center">
+              <div className="max-w-2xl">
+                <h1 className="text-3xl font-semibold tracking-tight text-gray-500 sm:text-4xl md:text-5xl">
+                  Ask anything about{" "}
+                  <span className="font-bold">
+                    Craft
+                    <span className="text-blue-500">Dex</span>{" "}
+                    <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 bg-clip-text text-transparent">
+                      AI
+                    </span>
+                  </span>
+                </h1>
+
+                <p className="mt-4 text-sm text-gray-400 sm:text-base">
+                  Get answers, explore ideas, and discover what CraftDex can do.
+                </p>
               </div>
             </div>
           )}
