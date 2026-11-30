@@ -93,7 +93,7 @@ function TreeNode({ node, onSelectFile, activeFile, setActiveSection }) {
           rounded-md
           px-3 py-2
           transition-all duration-200
-          hover:bg-[#182e57]
+          hover:bg-[#19366b]
           ${
             isActive
               ? "bg-blue-600 text-white"
